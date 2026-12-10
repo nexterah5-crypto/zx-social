@@ -1,1 +1,237 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090810">
+<title>Z!X SOCIAL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#090810;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;padding-bottom:80px
+}
+header{
+ padding:20px;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #292438;
+ position:sticky;top:0;background:#090810;
+ z-index:5
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#a855f7}
+.icon{font-size:23px;cursor:pointer}
+.page{display:none;padding:20px}
+.page.active{display:block}
+.welcome{
+ text-align:center;padding:38px 15px 25px;
+ background:linear-gradient(145deg,#211137,#100d1b);
+ border:1px solid #59347d;border-radius:20px;
+ margin-bottom:24px
+}
+.welcome h1{font-size:30px;letter-spacing:2px}
+.welcome h1 span{color:#c084fc}
+.welcome p{color:#c4b5d4;margin-top:10px}
+.section-title{font-size:20px;margin:22px 0 15px}
+.stories{display:flex;gap:17px;overflow-x:auto}
+.story{text-align:center;min-width:65px;font-size:12px;color:#ccc}
+.circle{
+ width:58px;height:58px;border-radius:50%;
+ background:linear-gradient(135deg,#7e22ce,#d946ef);
+ padding:3px;margin-bottom:7px
+}
+.circle div{
+ background:#171020;width:100%;height:100%;
+ border-radius:50%;display:grid;place-items:center;
+ font-size:23px
+}
+.post{
+ background:#15121e;border:1px solid #30263c;
+ border-radius:17px;margin:18px 0;overflow:hidden
+}
+.post-head{padding:15px;display:flex;align-items:center;gap:10px}
+.avatar{
+ width:38px;height:38px;border-radius:50%;
+ background:linear-gradient(135deg,#9333ea,#ec4899);
+ display:grid;place-items:center;font-weight:bold
+}
+.user{font-weight:bold}
+.handle{color:#999;font-size:12px;margin-top:4px}
+.post-image{
+ height:230px;display:grid;place-items:center;
+ background:linear-gradient(140deg,#251044,#080810 65%,#552080);
+ font-size:38px;font-weight:900;letter-spacing:3px
+}
+.post-image span{color:#c084fc}
+.post-info{padding:15px}
+.actions{display:flex;gap:20px;margin-bottom:12px;font-size:23px}
+.actions button{
+ background:none;border:0;color:white;font-size:22px;
+ cursor:pointer
+}
+.caption{font-size:14px;line-height:1.5;color:#ddd}
+.muted{color:#999;font-size:12px;margin-top:9px}
+.nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#11101a;border-top:1px solid #30263c;
+ display:flex;justify-content:space-around;
+ padding:13px 5px;z-index:10
+}
+.nav button{
+ background:none;border:0;color:#999;
+ font-size:23px;cursor:pointer
+}
+.nav button.selected{color:#c084fc}
+input{
+ width:100%;padding:14px;margin:10px 0;
+ border:1px solid #49365d;border-radius:10px;
+ background:#15121e;color:white;font-size:15px
+}
+.primary{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:linear-gradient(90deg,#7e22ce,#a855f7);
+ color:white;font-weight:bold;font-size:16px;margin-top:12px
+}
+.profile{text-align:center;padding:35px 10px}
+.big-avatar{
+ width:95px;height:95px;border-radius:50%;
+ margin:0 auto 15px;background:linear-gradient(135deg,#7e22ce,#ec4899);
+ display:grid;place-items:center;font-size:35px
+}
+.stats{display:flex;justify-content:space-around;margin:25px 0}
+.stats b{display:block;font-size:20px}
+.stats small{color:#999}
+.notice{
+ padding:14px;border:1px solid #49365d;
+ background:#171020;border-radius:12px;
+ color:#d8b4fe;font-size:13px;margin-top:20px
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">Z!X <span>SOCIAL</span></div>
+ <div class="icon" onclick="showPage('notifications')">♧</div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="welcome">
+  <h1>WELCOME TO <span>Z!X ZONE</span></h1>
+  <p>Your Social World Starts Here ✨</p>
+ </div>
+
+ <h2 class="section-title">Stories</h2>
+ <div class="stories">
+  <div class="story"><div class="circle"><div>＋</div></div>Your Story</div>
+  <div class="story"><div class="circle"><div>⚡</div></div>ZX User</div>
+  <div class="story"><div class="circle"><div>🔥</div></div>Creator</div>
+  <div class="story"><div class="circle"><div>💜</div></div>Friends</div>
+ </div>
+
+ <h2 class="section-title">Your Feed</h2>
+ <div class="post">
+  <div class="post-head">
+   <div class="avatar">Z</div>
+   <div><div class="user">Z!X SOCIAL</div>
+   <div class="handle">@official_zx</div></div>
+  </div>
+  <div class="post-image">Z!X <span>ZONE</span></div>
+  <div class="post-info">
+   <div class="actions">
+    <button onclick="like(this)">♡</button>
+    <button onclick="alert('Comments coming soon!')">♧</button>
+    <button onclick="sharePost()">↗</button>
+   </div>
+   <div class="caption"><b>Z!X SOCIAL</b> Welcome to our new social world! 💜</div>
+   <div class="muted">Welcome to Z!X Zone</div>
+  </div>
+ </div>
+ <div class="notice">🚀 More posts and social features are coming soon!</div>
+</section>
+
+<!-- SEARCH -->
+<section id="search" class="page">
+ <h2 class="section-title">Discover</h2>
+ <input type="search" placeholder="Search people...">
+ <div class="notice">Find your community in Z!X SOCIAL.</div>
+</section>
+
+<!-- CREATE -->
+<section id="create" class="page">
+ <h2 class="section-title">Create Post</h2>
+ <input type="file" accept="image/*" id="photo">
+ <input type="text" placeholder="Write a caption..." id="caption">
+ <button class="primary" onclick="alert('Post upload will be enabled after Supabase connection.')">Share Post</button>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="page">
+ <h2 class="section-title">Notifications</h2>
+ <div class="notice">🔔 Your notifications will appear here.</div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <div class="profile">
+  <div class="big-avatar">Z</div>
+  <h2>Z!X USER</h2>
+  <p class="muted">@zx_user</p>
+  <div class="stats">
+   <div><b>0</b><small>Posts</small></div>
+   <div><b>0</b><small>Followers</small></div>
+   <div><b>0</b><small>Following</small></div>
+  </div>
+  <button class="primary" onclick="showPage('login')">Login / Sign Up</button>
+  <div class="notice">WELCOME TO Z!X ZONE 💜</div>
+ </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+ <div class="welcome">
+  <h1>Z!X <span>ACCOUNT</span></h1>
+  <p>Join the Z!X community</p>
+ </div>
+ <h2 class="section-title">Login / Signup</h2>
+ <input type="email" placeholder="Email address">
+ <input type="password" placeholder="Password">
+ <button class="primary" onclick="alert('Real authentication will be connected through Supabase in the next step.')">Continue</button>
+ <p class="muted">Demo screen only. No account is created yet.</p>
+</section>
+
+<nav class="nav">
+ <button class="selected" onclick="showPage('home',this)">⌂</button>
+ <button onclick="showPage('search',this)">⌕</button>
+ <button onclick="showPage('create',this)">⊕</button>
+ <button onclick="showPage('notifications',this)">♧</button>
+ <button onclick="showPage('profile',this)">◉</button>
+</nav>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('selected'));
+ if(btn) btn.classList.add('selected');
+ else if(id==='home') document.querySelector('.nav button').classList.add('selected');
+ window.scrollTo(0,0);
+}
+function like(btn){
+ btn.textContent=btn.textContent==='♡'?'♥':'♡';
+ btn.style.color=btn.textContent==='♥'?'#ec4899':'white';
+}
+function sharePost(){
+ if(navigator.share){
+  navigator.share({title:'Z!X SOCIAL',text:'Welcome to Z!X Zone!'});
+ }else{
+  alert('Welcome to Z!X SOCIAL!');
+ }
+}
+</script>
+</body>
+  </html>
+
